@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wykaz Podziału Terytorialnego – Korona Krulestwa Multikont</title>
+  <meta name="description" content="Urzędowy wykaz prowincji, miast na prawach prowincji, gmin i dzielnic Korony Krulestwa Multikont.">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="portal-nav.css?v=3">
+  <script defer src="portal-nav.js?v=1"></script>
+</head>
+<body>
+<nav class="portal-nav" aria-label="Nawigacja między portalami">
+  <ul class="portal-menu">
+    <li><details><summary>Oficjalny Portal Rządowy</summary><ul class="portal-submenu">
+      <li><a href="https://krulestwomultikont.github.io/BIOSP/OPR/">Strona Główna</a></li>
+      <li><a href="https://krulestwomultikont.github.io/BIOSP/OPR/konstytucja.html">Konstytucja Korony Krulestwa Multikont</a></li>
+      <li><a href="https://krulestwomultikont.github.io/BIOSP/OPR/rzad.html">Rząd Koronny</a></li>
+      <li><a href="https://krulestwomultikont.github.io/BIOSP/OPR/senat.html">Senat Koronny</a></li>
+    </ul></details></li>
+    <li><a href="https://koronalegal.krulestwomultikont.workers.dev/">KoronaLegal</a></li>
+    <li><details><summary>Publikatory</summary><ul class="portal-submenu">
+      <li><a href="https://krulestwomultikont.github.io/KDU/">Krulewski Dziennik Ustaw</a></li>
+      <li><a href="https://krulestwomultikont.github.io/MK/">Monitor Krulewski</a></li>
+      <li><a href="https://krulestwomultikont.github.io/BIOSP/KRA/">Krajowy Rejestr Arystokracji</a></li>
+      <li><a href="https://krulestwomultikont.github.io/BIOSP/WPT/">Wykaz Podziału Terytorialnego</a></li>
+      <li><a href="https://krulestwomultikont.github.io/BIOSP/CRO/">Centralne Repozytorium Orzeczeń Sądowych</a></li>
+    </ul></details></li>
+    <li><details><summary>DWZZM</summary><ul class="portal-submenu">
+      <li><a href="https://krulestwomultikont.github.io/DUDWZZM/">Dziennik Urzędowy DWZZM</a></li>
+    </ul></details></li>
+    <li><a href="https://krulestwomultikont.github.io/BIOSP/">BIOSP</a></li>
+  </ul>
+</nav>
+<main class="main-wrapper">
+  <header class="registry-header">
+    <img src="../KRA/herb_gryfionow.png" alt="Godło Korony" class="header-emblem">
+    <div>
+      <h1>Wykaz Podziału Terytorialnego</h1>
+      <div class="subtitle">Prowincje, miasta, gminy i dzielnice Korony Krulestwa Multikont</div>
+      <div class="legal-basis">Prowadzony na podstawie art. 13 ustawy z 02.01.2027 r. o podziale terytorialnym Korony Krulestwa Multikont (<a href="https://krulestwomultikont.github.io/KDU/2027/KrDzU2027poz1.pdf">Kr. Dz. U. z 2027 r. poz. 1</a>). Wykaz ma charakter informacyjny. W razie rozbieżności rozstrzyga ogłoszony akt.</div>
+      <div class="operator">Prowadzi: minister koronny właściwy do spraw administracji publicznej</div>
+      <div class="stan" id="stan"></div>
+    </div>
+  </header>
+  <div class="search-box">
+    <label class="ukryte" for="szukaj">Szukaj w wykazie</label>
+    <input type="search" id="szukaj" placeholder="Szukaj gminy, miasta, prowincji, krainy lub tytułu">
+  </div>
+  <nav class="tabs-bar" id="zakladki" aria-label="Regiony"></nav>
+  <section id="tresc" aria-live="polite"></section>
+</main>
+<footer>Wykaz Podziału Terytorialnego © 2027 – Korona Krulestwa Multikont</footer>
+<script src="wykaz.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
