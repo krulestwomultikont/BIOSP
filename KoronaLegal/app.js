@@ -59,9 +59,9 @@
     const caseYears = [...new Set(cases.map(c => c.year))].sort().reverse();
     const actFilter = panelState.acts;
     const caseFilter = panelState.cases;
-      main.innerHTML = `<div class="shell"><section class="hero"><div><div class="eyebrow">AKTY Z KDU, DUDWZZM I ACTA PATRIARCHATUS · ORZECZENIA Z CROS I ZBIORU KORONALEGAL</div><h1>Prawo Koronne i Międzynarodowe.<br><em>Baza aktów i orzeczeń prawa koronnego i międzynarodowego</em></h1><p>Przeglądaj akty prawne oraz orzeczenia w osobnych zbiorach z niezależnymi filtrami.</p></div><div class="hero-note"><strong>${acts.length + cases.length}</strong><p>aktów i orzeczeń<br>w uporządkowanych zbiorach</p><span class="eyebrow" style="color:var(--green)"><span class="dot"></span>ZBIÓR 2021–2026</span></div></section><div class="quick-links"><span>SZYBKI DOSTĘP</span><a class="chip" href="${link('2025-26')}">Konstytucja Korony</a><a class="chip" href="${link('2026-15')}">Kodeks postępowania administracyjnego</a><a class="chip" href="${link('2026-30')}">Kodeks cywilny</a><a class="chip" href="${link('2026-28')}">Kodeks karny</a></div>
-      <section class="library-panel" aria-labelledby="acts-heading"><div class="panel-heading"><div><div class="eyebrow">KDU, DUDWZZM I ACTA PATRIARCHATUS</div><h2 id="acts-heading">Akty prawne <span class="count" id="acts-count"></span></h2></div></div><div class="panel-grid"><aside class="filters" aria-label="Filtry aktów prawnych"><h3 class="filter-title">FILTRY AKTÓW</h3><form id="acts-search" role="search"><div class="search-wrap"><input id="acts-q" name="q" type="search" autocomplete="off" placeholder="Szukaj aktów po tytule…" aria-label="Szukaj aktów prawnych po tytule"><button class="primary" type="submit">Szukaj</button></div></form><div><label for="acts-type">Rodzaj aktu</label><select id="acts-type">${options(actTypes,actFilter.type,'Wszystkie rodzaje')}<option value="${DWZZM_FILTER}" ${actFilter.type===DWZZM_FILTER?'selected':''}>Akty prawa DWZZM</option></select></div><div><label for="acts-status">Status aktu</label><select id="acts-status">${options(['Obowiązujący','Ogłoszony','Akt utracił moc','Akt jednorazowy'],actFilter.status,'Wszystkie statusy')}</select></div><div><label for="acts-year">Rok publikacji</label><select id="acts-year">${options(actYears,actFilter.year,'Wszystkie lata')}</select></div><button class="reset" id="acts-reset" type="button">Wyczyść filtry aktów</button></aside><div><div id="acts-results" aria-live="polite"></div><div id="acts-pagination"></div></div></div></section>
-      <section class="library-panel cases-panel" aria-labelledby="cases-heading"><div class="panel-heading"><div><div class="eyebrow">CROS · WTK I ZASADY PRAWNE · INNE ORZECZENIA W KORONALEGAL</div><h2 id="cases-heading">Orzeczenia <span class="count" id="cases-count"></span></h2></div></div><div class="panel-grid"><aside class="filters" aria-label="Filtry orzeczeń"><h3 class="filter-title">FILTRY ORZECZEŃ</h3><form id="cases-search" role="search"><div class="search-wrap"><input id="cases-q" name="q" type="search" autocomplete="off" placeholder="Szukaj sygnatury lub treści…" aria-label="Szukaj orzeczeń"><button class="primary" type="submit">Szukaj</button></div></form><div><label for="cases-kind">Rodzaj orzeczenia</label><select id="cases-kind">${options(caseKinds,caseFilter.caseKind,'Wszystkie rodzaje')}</select></div><div><label for="cases-precedent">Precedens / zasada prawna</label><select id="cases-precedent"><option value="" ${!caseFilter.precedent?'selected':''}>Wszystkie</option><option value="yes" ${caseFilter.precedent==='yes'?'selected':''}>Zawierają zasadę prawną</option><option value="no" ${caseFilter.precedent==='no'?'selected':''}>Pozostałe</option></select></div><div><label for="cases-year">Rok orzeczenia</label><select id="cases-year">${options(caseYears,caseFilter.year,'Wszystkie lata')}</select></div><button class="reset" id="cases-reset" type="button">Wyczyść filtry orzeczeń</button></aside><div><div id="cases-results" aria-live="polite"></div><div id="cases-pagination"></div></div></div></section><div class="side-note"><strong>Publikatory źródłowe</strong>KDU, DUDWZZM i CROS.<br><br><a href="#about">O serwisie</a></div></div>`;
+      main.innerHTML = `<div class="shell"><section class="hero"><div><div class="eyebrow">AKTY Z KDU, DUDWZZM I ACTA PATRIARCHATUS · ORZECZENIA Z CROS I ZBIORU KORONALEGAL</div><h1>Prawo Koronne i Międzynarodowe.<br><em>Baza aktów i orzeczeń prawa koronnego i międzynarodowego</em></h1><p>Przeglądaj akty prawne oraz orzeczenia w osobnych zbiorach z niezależnymi filtrami.</p></div><div class="hero-note"><strong>${acts.length + cases.length}</strong><p>aktów i orzeczeń<br>w uporządkowanych zbiorach</p><span class="eyebrow"><span class="dot"></span>ZBIÓR 2021–2026</span></div></section><div class="quick-links"><span>SZYBKI DOSTĘP</span><a class="chip" href="${link('2025-26')}">Konstytucja Korony</a><a class="chip" href="${link('2026-15')}">Kodeks postępowania administracyjnego</a><a class="chip" href="${link('2026-30')}">Kodeks cywilny</a><a class="chip" href="${link('2026-28')}">Kodeks karny</a></div>
+      <section class="library-panel" aria-labelledby="acts-heading"><div class="panel-heading"><div><div class="eyebrow">KDU, DUDWZZM I ACTA PATRIARCHATUS</div><h2 id="acts-heading">Akty prawne <span class="count" id="acts-count"></span></h2></div></div><form id="acts-search" role="search"><div class="search-wrap"><input id="acts-q" name="q" type="search" autocomplete="off" placeholder="Szukaj aktów po tytule…" aria-label="Szukaj aktów prawnych po tytule"><button class="primary" type="submit">Szukaj</button></div></form><div class="panel-grid"><aside class="filters" aria-label="Filtry aktów prawnych"><h3 class="filter-title">FILTRY AKTÓW</h3><div><label for="acts-type">Rodzaj aktu</label><select id="acts-type">${options(actTypes,actFilter.type,'Wszystkie rodzaje')}<option value="${DWZZM_FILTER}" ${actFilter.type===DWZZM_FILTER?'selected':''}>Akty prawa DWZZM</option></select></div><div><label for="acts-status">Status aktu</label><select id="acts-status">${options(['Obowiązujący','Ogłoszony','Akt utracił moc','Akt jednorazowy'],actFilter.status,'Wszystkie statusy')}</select></div><div><label for="acts-year">Rok publikacji</label><select id="acts-year">${options(actYears,actFilter.year,'Wszystkie lata')}</select></div><button class="reset" id="acts-reset" type="button">Wyczyść filtry aktów</button></aside><div><div id="acts-results" aria-live="polite"></div><div id="acts-pagination"></div></div></div></section>
+      <section class="library-panel cases-panel" aria-labelledby="cases-heading"><div class="panel-heading"><div><div class="eyebrow">CROS · WTK I ZASADY PRAWNE · INNE ORZECZENIA W KORONALEGAL</div><h2 id="cases-heading">Orzeczenia <span class="count" id="cases-count"></span></h2></div></div><form id="cases-search" role="search"><div class="search-wrap"><input id="cases-q" name="q" type="search" autocomplete="off" placeholder="Szukaj sygnatury lub treści…" aria-label="Szukaj orzeczeń"><button class="primary" type="submit">Szukaj</button></div></form><div class="panel-grid"><aside class="filters" aria-label="Filtry orzeczeń"><h3 class="filter-title">FILTRY ORZECZEŃ</h3><div><label for="cases-kind">Rodzaj orzeczenia</label><select id="cases-kind">${options(caseKinds,caseFilter.caseKind,'Wszystkie rodzaje')}</select></div><div><label for="cases-precedent">Precedens / zasada prawna</label><select id="cases-precedent"><option value="" ${!caseFilter.precedent?'selected':''}>Wszystkie</option><option value="yes" ${caseFilter.precedent==='yes'?'selected':''}>Zawierają zasadę prawną</option><option value="no" ${caseFilter.precedent==='no'?'selected':''}>Pozostałe</option></select></div><div><label for="cases-year">Rok orzeczenia</label><select id="cases-year">${options(caseYears,caseFilter.year,'Wszystkie lata')}</select></div><button class="reset" id="cases-reset" type="button">Wyczyść filtry orzeczeń</button></aside><div><div id="cases-results" aria-live="polite"></div><div id="cases-pagination"></div></div></div></section><div class="side-note"><strong>Publikatory źródłowe</strong>KDU, DUDWZZM i CROS.<br><br><a href="#about">O serwisie</a></div></div>`;
 
     const tabs = document.createElement('nav');
     tabs.className = 'library-tabs';
@@ -196,9 +196,29 @@
       const q = e.target.value.trim();
       const visible = v.units.map((u,i) => ({u,i})).filter(({u}) => !q || norm(u.text + ' ' + u.label).includes(norm(q)));
       document.getElementById('legal-text').innerHTML = visible.map(({u,i}) => unitHTML(u,i,q)).join('') || '<p class="empty">Nie znaleziono frazy w tej wersji tekstu.</p>';
+      trackReading(content);
     };
+    trackReading(content);
     const target = params.get('unit');
     if (target !== null && /^\d+$/.test(target)) requestAnimationFrame(() => document.getElementById('unit-'+target)?.scrollIntoView());
+  }
+
+  // Podświetla w spisie treści jednostkę, którą czytelnik ma u góry ekranu.
+  let readingObserver;
+  function trackReading(content) {
+    readingObserver?.disconnect();
+    const toc = content.querySelector('.toc');
+    readingObserver = new IntersectionObserver(entries => {
+      const entry = entries.find(e => e.isIntersecting);
+      if (!entry) return;
+      const item = toc.querySelector(`[data-scroll="${entry.target.id.slice(5)}"]`);
+      toc.querySelector('.current')?.classList.remove('current');
+      if (!item) return;
+      item.classList.add('current');
+      const top = item.getBoundingClientRect().top - toc.getBoundingClientRect().top;
+      if (top < 0 || top > toc.clientHeight - 30) toc.scrollTop += top - toc.clientHeight / 2;
+    }, {rootMargin: '-110px 0px -75% 0px'});
+    content.querySelectorAll('.legal-unit').forEach(unit => readingObserver.observe(unit));
   }
 
   function renderVersions(act, params) {
@@ -271,6 +291,15 @@
     // Keep the current scroll position during internal navigation. Explicit
     // links to a provision still scroll to their target in renderText().
   }
+  const themeButton = document.getElementById('theme-toggle');
+  const isDark = () => document.documentElement.dataset.theme === 'dark';
+  themeButton.setAttribute('aria-pressed', isDark());
+  themeButton.onclick = () => {
+    const theme = isDark() ? 'light' : 'dark';
+    document.documentElement.dataset.theme = theme;
+    themeButton.setAttribute('aria-pressed', theme === 'dark');
+    try { localStorage.setItem('koronalegal-theme', theme); } catch {}
+  };
   window.addEventListener('hashchange', route);
   route();
 })();
